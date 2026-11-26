@@ -687,9 +687,12 @@ const PROJETOS = [
   { tipo: "loja", rotulo: "Loja online", nome: "Yooo – Milkshakes", cor: "t2", barras: [60, 85, 45], arte: "yooo",
     texto: "Vitrine de sabores com escolha de tamanho, carrinho e pedido finalizado direto no WhatsApp.",
     tech: "HTML, CSS, JavaScript, WhatsApp", link: "https://yooo-orpin.vercel.app/" },
-  { tipo: "landing", rotulo: "Landing page", nome: "Escritório de contabilidade", cor: "t4", barras: [85, 50, 65], arte: "contab",
+  { tipo: "landing", rotulo: "Landing page", nome: "Marco Contabilidade", cor: "t4", barras: [85, 50, 65], arte: "contab",
     texto: "Apresentação dos serviços, chat de perguntas que monta o resumo e abre o WhatsApp, e animações leves ao rolar a página.",
-    tech: "HTML, CSS, JavaScript, WhatsApp", link: "" }
+    tech: "HTML, CSS, JavaScript, WhatsApp", link: "https://marco-contabilidade.vercel.app/" },
+  { tipo: "loja", rotulo: "Loja online", nome: "KAVEN – Streetwear", cor: "t3", barras: [55, 75, 35], arte: "kaven",
+    texto: "Loja de moda streetwear com vitrine por categorias, carrinho, chat de ajuda, frete calculado pela distância até o cliente, Pix com 5% de desconto e cartão ou boleto em até 12x.",
+    tech: "HTML, CSS, JavaScript, API de frete", link: "https://keven-commerce.vercel.app/#jaquetas" }
 ];
 
 // Imagens ilustradas dos projetos (use arte: "nome" no projeto para trocar as barras por uma imagem)
@@ -743,6 +746,37 @@ const ARTES = {
 <circle cx="222" cy="130" r="5" fill="#FF8FA3" opacity=".6"/><circle cx="268" cy="130" r="5" fill="#FF8FA3" opacity=".6"/>
 <circle cx="232" cy="118" r="4" fill="#3A1670"/><circle cx="258" cy="118" r="4" fill="#3A1670"/><circle cx="233.2" cy="116.8" r="1.3" fill="#fff"/><circle cx="259.2" cy="116.8" r="1.3" fill="#fff"/>
 <ellipse cx="245" cy="138" rx="7" ry="9" fill="#3A1670"/><ellipse cx="245" cy="142" rx="4" ry="4" fill="#FF6F91"/>
+</svg>`,
+  kaven: `<svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="kvb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F5F1"/><stop offset="1" stop-color="#E9E6DF"/></linearGradient>
+<linearGradient id="kvj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B3B3F"/><stop offset="1" stop-color="#18181B"/></linearGradient></defs>
+<rect width="320" height="190" fill="url(#kvb)"/>
+<circle cx="242" cy="108" r="76" fill="#D9D5CB" opacity=".75"/><circle cx="300" cy="10" r="42" fill="#D9D5CB" opacity=".45"/>
+<path d="M-10 190L70 110M20 190L100 110M50 190L130 110" stroke="#111" stroke-opacity=".035" stroke-width="9"/>
+<g font-family="Sora,Segoe UI,sans-serif">
+<rect x="18" y="20" width="76" height="15" rx="7.5" fill="none" stroke="#111" stroke-width="1.2"/>
+<text x="56" y="30.4" text-anchor="middle" font-size="6.6" font-weight="700" fill="#111" letter-spacing="1.6">STREETWEAR</text>
+<text x="18" y="70" font-size="32" font-weight="800" fill="#111" textLength="124" lengthAdjust="spacingAndGlyphs">KAVEN</text>
+<text x="18" y="90" font-size="8.4" fill="#5E5B54">Básicos refinados para o dia a dia.</text>
+<g font-size="6.6" font-weight="600" fill="#2A2926">
+<rect x="18" y="104" width="40" height="14" rx="7" fill="none" stroke="#B3AEA3"/><text x="38" y="113.4" text-anchor="middle">Jaquetas</text>
+<rect x="63" y="104" width="44" height="14" rx="7" fill="none" stroke="#B3AEA3"/><text x="85" y="113.4" text-anchor="middle">Moletons</text>
+<rect x="112" y="104" width="32" height="14" rx="7" fill="none" stroke="#B3AEA3"/><text x="128" y="113.4" text-anchor="middle">Tênis</text></g>
+<rect x="18" y="136" width="94" height="28" rx="14" fill="#111"/>
+<text x="65" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Ver coleção</text>
+<rect x="18" y="170" width="112" height="13" rx="6.5" fill="#fff" stroke="#CFCAC0"/>
+<text x="74" y="179" text-anchor="middle" font-size="6.2" font-weight="600" fill="#3A3832">Pix com 5% de desconto</text></g>
+<path d="M235 56v-9" stroke="#6B675F" stroke-width="2" stroke-linecap="round"/><path d="M213 58q22-16 44 0" stroke="#6B675F" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M208 64L182 78 172 142 190 147 202 100z" fill="url(#kvj)"/><path d="M262 64L288 78 298 142 280 147 268 100z" fill="url(#kvj)"/>
+<path d="M208 62H262L270 150Q270 157 263 157H207Q200 157 200 150Z" fill="url(#kvj)"/>
+<path d="M174 118L194 124M296 118L276 124" stroke="#E4E0D6" stroke-width="3"/><path d="M175 126L193 131M295 126L277 131" stroke="#8A867E" stroke-width="3"/>
+<path d="M170 142L190 147 189 156 169 151zM300 142L280 147 281 156 301 151z" fill="#D8D4CB"/>
+<path d="M200 149H270V159H200z" fill="#D8D4CB"/><path d="M208 154H262" stroke="#8A867E" stroke-width="1.4"/>
+<path d="M210 58Q235 78 260 58L263 66Q235 88 207 66z" fill="#D8D4CB"/><path d="M214 63Q235 80 256 63" stroke="#8A867E" stroke-width="1.4" fill="none"/>
+<path d="M235 76V150" stroke="#9A968D" stroke-width="1.4" stroke-dasharray="2 2"/><rect x="232.5" y="76" width="5" height="9" rx="1.5" fill="#D8D4CB"/>
+<text x="216" y="104" font-family="Sora,Segoe UI,sans-serif" font-size="14" font-weight="800" fill="#E4E0D6" text-anchor="middle">K</text>
+<path d="M208 68L203 100M262 68L267 100" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+<g font-family="Sora,Segoe UI,sans-serif"><circle cx="294" cy="30" r="15" fill="#111"/><text x="294" y="28.6" text-anchor="middle" font-size="9.6" font-weight="800" fill="#fff">12x</text><text x="294" y="37" text-anchor="middle" font-size="5.2" font-weight="700" fill="#D8D4CB">PARCELE</text></g>
 </svg>`
 };
 const thumb = p => {
@@ -955,8 +989,8 @@ const BASE = [
     resposta: "Sim. Cada projeto inclui 30 dias de suporte para correções e pequenos ajustes. Depois disso, existem planos de manutenção." },
   { id: "dominio", chaves: ["dominio", "hospedagem", "hospedar", "servidor", "publicar", "no ar", "colocar no ar", ".com.br", "host"],
     resposta: "Você não precisa ter nada disso. O Bruno pode registrar o domínio, configurar a hospedagem e deixar tudo no seu nome." },
-  { id: "projetos", chaves: ["projeto", "portfolio", "portifolio", "trabalhos", "exemplo", "exemplos", "ja fez", "cases", "milkshake", "yooo", "contabilidade", "clinica", "odontologica"],
-    resposta: "Entre os projetos estão uma landing page para clínica odontológica, um painel de pedidos, um e-commerce de moda, a loja de milkshakes Yooo (que já está no ar) e um site para escritório de contabilidade com chat de perguntas.",
+  { id: "projetos", chaves: ["projeto", "portfolio", "portifolio", "trabalhos", "exemplo", "exemplos", "ja fez", "cases", "milkshake", "yooo", "contabilidade", "marco", "kaven", "keven", "streetwear", "clinica", "odontologica"],
+    resposta: "Entre os projetos estão uma landing page para clínica odontológica, um painel de pedidos, um e-commerce de moda, a loja de milkshakes Yooo, a loja de streetwear KAVEN e o site da Marco Contabilidade com chat de perguntas. Yooo, KAVEN e Marco já estão no ar, e dá para abrir pelos botões \"Ver projeto\" na seção de projetos.",
     sugestoes: ["Quais serviços ele faz?", "Como agendar?"], acao: { texto: "Ver projetos", href: "#projetos" } },
   { id: "agendar", chaves: ["agendar", "agenda", "marcar", "reuniao", "conversar", "conversa", "horario", "contratar", "contrato", "comecar", "fechar"],
     resposta: "É simples: eu pergunto seu nome, o assunto, o dia e o horário aqui no chat. Ao final, o WhatsApp abre sozinho com a mensagem pronta. A conversa não tem custo." },
