@@ -304,6 +304,35 @@ footer{background:radial-gradient(45% 80% at 10% 0%,rgba(229,38,43,.16),transpar
 .js .rv{opacity:0}
 .js .rv.in{opacity:1;animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0ms)}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1}.js .rv.in{animation:none}}
+
+/* ============ CHAT DE AGENDAMENTO ============ */
+.bk{padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden}
+.bk-head{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--navy-soft);border-bottom:1px solid var(--line)}
+.bk-head b{font:700 1rem var(--head)}
+.bk-head small{display:block;color:var(--muted);font-size:.8rem;line-height:1.2}
+.bk-dot{width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.15)}
+.bk-msgs{height:min(420px,60vh);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.bk-m{max-width:86%;padding:10px 14px;border-radius:14px;font-size:1rem;line-height:1.45;white-space:pre-line;animation:rise .35s cubic-bezier(.2,.7,.2,1) backwards}
+.bk-m.bot{align-self:flex-start;background:var(--navy-soft);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bk-m.me{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:4px}
+.bk-m a.bk-link{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+.bk-typing{display:flex;gap:4px;padding:13px 14px}
+.bk-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bkb 1s infinite}
+.bk-typing i:nth-child(2){animation-delay:.15s}.bk-typing i:nth-child(3){animation-delay:.3s}
+@keyframes bkb{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+.bk-quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 12px;min-height:0}
+.bk-quick:empty{display:none}
+.bk-chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 .95rem var(--body);padding:8px 14px;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s}
+.bk-chip:hover{border-color:var(--brand)}
+.bk-quick input[type=date]{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 1rem var(--body);color-scheme:dark}
+.bk-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--navy-soft)}
+.bk-form input{flex:1;min-width:0;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 1rem var(--body)}
+.bk-form button{min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:600 1rem var(--body);cursor:pointer}
+.bk-form input:disabled,.bk-form button:disabled{opacity:.5;cursor:not-allowed}
+.bk-note{padding:0 18px 16px;margin:0}
+.fab{transition:opacity .25s,transform .25s}
+.fab.fab-off{opacity:0;pointer-events:none;transform:translateY(12px)}
+@media(prefers-reduced-motion:reduce){.bk-m{animation:none}.bk-typing i{animation:none}}
 </style>
 </head>
 <body>
@@ -330,7 +359,7 @@ footer{background:radial-gradient(45% 80% at 10% 0%,rgba(229,38,43,.16),transpar
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Desenvolvedor de sites e sistemas</span>
-      <h1>Oi, eu sou <span class="grad">Bruno</span>.<span class="sub">Eu crio sites e sistemas sob medida para o seu negócio.</span></h1>
+      <h1>Me chamo <span class="grad">Bruno</span>.<span class="sub">Crio sites e sistemas sob medida para o seu negócio.</span></h1>
       <p class="lead">Landing pages, lojas e ferramentas para pequenas empresas, feitas para serem rápidas, claras e prontas para vender.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#projetos">Ver projetos</a>
@@ -528,32 +557,22 @@ footer{background:radial-gradient(45% 80% at 10% 0%,rgba(229,38,43,.16),transpar
   <div class="wrap book-grid">
     <div>
       <h2 style="color:#fff">Agende uma conversa</h2>
-      <p class="lead" style="margin-top:12px">Escolha o assunto, o dia e o horário. Ao enviar, o WhatsApp abre com a mensagem pronta e você só precisa tocar em enviar.</p>
+      <p class="lead" style="margin-top:12px">Responda a algumas perguntas rápidas no chat. Se tiver qualquer dúvida no meio do caminho, é só perguntar. Ao final, o WhatsApp abre sozinho com a mensagem pronta.</p>
       <ul class="steps">
         <li>Podemos conversar sem custo algum.</li>
         <li>Você recebe uma proposta com escopo, prazo e valor.</li>
         <li>Aprovou? Começo pelo layout e você acompanha cada etapa.</li>
       </ul>
     </div>
-    <div class="form" id="bookForm" role="form" aria-label="Agendamento">
-      <div class="field"><label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Como posso te chamar?"></div>
-      <div class="field"><label for="servico">O que você precisa?</label>
-        <select id="servico">
-          <option>Landing page</option><option>Site institucional</option><option>Loja online</option><option>Sistema sob medida</option><option>Chatbot de atendimento</option><option>Ainda não sei, quero conversar</option>
-        </select></div>
-      <div class="field"><label for="dia">Dia preferido</label><input id="dia" type="date"></div>
-      <fieldset class="field"><legend>Horário</legend>
-        <div class="slots" id="slots">
-          <button type="button" class="slot" aria-pressed="false">09:00</button>
-          <button type="button" class="slot" aria-pressed="false">11:00</button>
-          <button type="button" class="slot" aria-pressed="false">14:00</button>
-          <button type="button" class="slot" aria-pressed="false">16:00</button>
-          <button type="button" class="slot" aria-pressed="false">19:00</button>
-        </div></fieldset>
-      <div class="field"><label for="msg">Quer adicionar algo? <span class="hint">(opcional)</span></label><textarea id="msg" placeholder="Conte em uma frase o que você tem em mente."></textarea></div>
-      <div class="error" id="err" role="alert"></div>
-      <a class="btn btn-primary" id="send" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
-      <p class="hint">Seus dados vão direto para o meu WhatsApp. Nada é guardado neste site.</p>
+    <div class="form bk" id="bookChat" role="region" aria-label="Chat de agendamento">
+      <div class="bk-head"><span class="bk-dot"></span><div><b>Assistente do Bruno</b><small>Online agora</small></div></div>
+      <div class="bk-msgs" id="bkMsgs" aria-live="polite"></div>
+      <div class="bk-quick" id="bkQuick"></div>
+      <div class="bk-form" id="bkForm">
+        <input id="bkIn" type="text" enterkeyhint="send" autocomplete="off" placeholder="Digite sua resposta..." aria-label="Digite sua resposta" maxlength="300">
+        <button type="button" id="bkSend">Enviar</button>
+      </div>
+      <p class="hint bk-note">Ao final, o WhatsApp abre sozinho com a mensagem pronta. Nada é guardado neste site.</p>
     </div>
   </div>
 </section>
@@ -610,7 +629,8 @@ footer{background:radial-gradient(45% 80% at 10% 0%,rgba(229,38,43,.16),transpar
   </div>
 </footer>
 
-<a class="btn btn-primary fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">Chamar no WhatsApp</a>
+<a class="btn btn-primary fab" id="fab" href="#agendar" aria-label="Chamar no WhatsApp">Chamar no WhatsApp</a>
+
 
 <script>
 // Troque pelo seu número, com código do país e DDD (só dígitos).
@@ -644,8 +664,8 @@ function montarMensagem({ nome, assunto, dia, horario, detalhes }) {
   return blocos.join("\n\n");
 }
 
-$("fab").href = wa(MENSAGEM.rapida);
-$("fWa").href = $("fab").href;
+$("fWa").href = wa(MENSAGEM.rapida); // link do rodapé abre o WhatsApp direto
+// O botão flutuante "Chamar no WhatsApp" só leva até a seção #agendar (href já está no HTML).
 
 /* ============ SEUS PROJETOS ============
    Para adicionar um projeto, copie um bloco { ... }, cole logo abaixo
@@ -879,38 +899,6 @@ document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () =
 }));
 
 // Horários
-let slot = "";
-document.querySelectorAll(".slot").forEach(s => s.addEventListener("click", () => {
-  document.querySelectorAll(".slot").forEach(x => x.setAttribute("aria-pressed", x === s));
-  slot = s.textContent; $("err").textContent = "";
-}));
-const today = new Date(); today.setDate(today.getDate() + 1);
-$("dia").min = today.toISOString().slice(0, 10);
-
-// Mensagem do WhatsApp
-function build() {
-  const nome = $("nome").value.trim(), dia = $("dia").value;
-  if (!nome) return "Informe seu nome para continuar.";
-  if (!dia) return "Escolha o dia da conversa.";
-  if (!slot) return "Escolha um horário.";
-  const [y, m, d] = dia.split("-");
-  const semana = new Date(+y, +m - 1, +d).toLocaleDateString("pt-BR", { weekday: "long" });
-  window.__msg = montarMensagem({
-    nome,
-    assunto: $("servico").value,
-    dia: semana.charAt(0).toUpperCase() + semana.slice(1) + ", " + d + "/" + m + "/" + y,
-    horario: slot,
-    detalhes: $("msg").value.trim()
-  });
-  return "";
-}
-$("send").addEventListener("click", e => {
-  const problema = build();
-  if (problema) { e.preventDefault(); $("err").textContent = problema; return; }
-  $("err").textContent = "";
-  $("send").href = wa(window.__msg);
-});
-
 // Hero: exemplos reais que o visitante pode trocar
 {
   const scr = document.querySelectorAll(".scr"), tabs = document.querySelectorAll(".mtab");
@@ -924,6 +912,292 @@ $("send").addEventListener("click", e => {
   tabs.forEach((t, k) => t.addEventListener("click", () => { clearInterval(timer); show(k); }));
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
     timer = setInterval(() => show((cur + 1) % scr.length), 4500);
+}
+
+/* =====================================================================
+   CHATBOT DE DÚVIDAS
+   Como funciona (em 4 passos):
+   1. A pessoa digita uma frase.
+   2. A frase é "limpa": minúscula e sem acentos ("Preço?" vira "preco").
+   3. Cada assunto da BASE abaixo ganha pontos por cada palavra-chave
+      que aparece na frase (palavras mais longas valem mais).
+   4. O assunto com mais pontos responde. Se ninguém pontuar, o bot
+      oferece o WhatsApp.
+   Para ensinar algo novo ao bot, basta copiar um bloco da BASE e trocar
+   os textos. Não precisa mexer em mais nada.
+   ===================================================================== */
+const BASE = [
+  { id: "saudacao", chaves: ["oi", "ola", "bom dia", "boa tarde", "boa noite", "e ai", "hey", "opa"],
+    resposta: "Olá! Fique à vontade para perguntar sobre serviços, prazos, valores ou projetos. Depois eu continuo com o agendamento." },
+  { id: "obrigado", chaves: ["obrigado", "obrigada", "valeu", "agradeco", "brigado"],
+    resposta: "Por nada! Se surgir mais alguma dúvida, é só perguntar." },
+  { id: "quem", chaves: ["quem e", "quem eh", "sobre voce", "sobre o bruno", "sobre ele", "bruno", "apresenta", "formacao", "estuda", "faculdade", "curso dele", "conta sobre"],
+    resposta: "O Bruno de Moraes Mendes estuda Análise e Desenvolvimento de Sistemas e cria sites, aplicativos e sistemas sob encomenda, sempre com foco em clareza, velocidade e boa experiência no celular.",
+    sugestoes: ["Quais tecnologias ele usa?", "Quais serviços ele faz?"], acao: { texto: "Ver Sobre mim", href: "#sobre" } },
+  { id: "tecnologias", chaves: ["tecnologia", "linguagem", "stack", "java", "spring", "react", "typescript", "javascript", "sql", "banco de dados", "back-end", "backend", "front-end", "frontend", "programa", "ferramenta", "mobile", "aplicativo", "app"],
+    resposta: "No back-end: Java com Spring Boot, além de C# e .NET. No front-end e mobile: TypeScript, JavaScript e React Native. Para dados: SQL Server e SQLite. No dia a dia ele também usa Git, GitHub, Scrum e Kanban.",
+    sugestoes: ["Quais serviços ele faz?", "Ver projetos"], acao: { texto: "Ver habilidades", href: "#habilidades" } },
+  { id: "servicos", chaves: ["servico", "o que voce faz", "o que ele faz", "faz o que", "trabalha com", "oferece", "landing", "site institucional", "loja online", "e-commerce", "ecommerce", "sistema", "site", "sites", "loja", "pagina", "criar site", "fazer site", "fazer um site", "preciso de um site", "chatbot"],
+    resposta: "Os serviços principais são:\n• Landing pages\n• Sites institucionais\n• Lojas online\n• Sistemas sob medida\n• Chatbots de atendimento (como este aqui)\nTudo pensado primeiro para o celular.",
+    sugestoes: ["Qual o prazo?", "Quanto custa?"], acao: { texto: "Agendar uma conversa", href: "#agendar" } },
+  { id: "prazo", chaves: ["prazo", "quanto tempo", "demora", "entrega", "entregar", "dias", "semanas", "fica pronto", "quando fica"],
+    resposta: "Uma landing page leva de 2 a 4 dias. Sites institucionais, de 1 a 2 semanas. Lojas e sistemas variam conforme o escopo, e o prazo exato vai na proposta.",
+    sugestoes: ["Quanto custa?", "Como funciona o pagamento?"] },
+  { id: "preco", chaves: ["preco", "quanto custa", "valor", "valores", "orcamento", "cobra", "caro", "barato", "investimento", "custo", "tabela"],
+    resposta: "O valor depende do tipo de projeto e das funções que você precisa. Depois de uma conversa inicial, você recebe um orçamento fechado, sem custos escondidos. A conversa não tem custo.",
+    sugestoes: ["Como funciona o pagamento?", "Qual o prazo?"], acao: { texto: "Pedir orçamento", href: "#agendar" } },
+  { id: "pagamento", chaves: ["pagamento", "pagar", "pix", "parcel", "cartao", "boleto", "forma de pagamento", "entrada", "metade"],
+    resposta: "O pagamento é por Pix: metade para iniciar e metade na entrega. Projetos maiores podem ser divididos em etapas.",
+    sugestoes: ["Posso pedir ajustes depois?", "Quanto custa?"] },
+  { id: "celular", chaves: ["celular", "responsivo", "responsividade", "mobile", "smartphone", "telefone", "tela pequena", "tablet"],
+    resposta: "Sim. Todo projeto é desenhado primeiro para a tela do celular e depois adaptado para computador." },
+  { id: "ajustes", chaves: ["ajuste", "suporte", "manutencao", "alteracao", "mudanca", "depois da entrega", "garantia", "correcao", "bug", "erro"],
+    resposta: "Sim. Cada projeto inclui 30 dias de suporte para correções e pequenos ajustes. Depois disso, existem planos de manutenção." },
+  { id: "dominio", chaves: ["dominio", "hospedagem", "hospedar", "servidor", "publicar", "no ar", "colocar no ar", ".com.br", "host"],
+    resposta: "Você não precisa ter nada disso. O Bruno pode registrar o domínio, configurar a hospedagem e deixar tudo no seu nome." },
+  { id: "projetos", chaves: ["projeto", "portfolio", "portifolio", "trabalhos", "exemplo", "exemplos", "ja fez", "cases", "milkshake", "yooo", "contabilidade", "clinica", "odontologica"],
+    resposta: "Entre os projetos estão uma landing page para clínica odontológica, um painel de pedidos, um e-commerce de moda, a loja de milkshakes Yooo (que já está no ar) e um site para escritório de contabilidade com chat de perguntas.",
+    sugestoes: ["Quais serviços ele faz?", "Como agendar?"], acao: { texto: "Ver projetos", href: "#projetos" } },
+  { id: "agendar", chaves: ["agendar", "agenda", "marcar", "reuniao", "conversar", "conversa", "horario", "contratar", "contrato", "comecar", "fechar"],
+    resposta: "É simples: eu pergunto seu nome, o assunto, o dia e o horário aqui no chat. Ao final, o WhatsApp abre sozinho com a mensagem pronta. A conversa não tem custo." },
+  { id: "contato", chaves: ["contato", "whatsapp", "zap", "falar com", "telefone", "numero", "chamar", "email", "e-mail", "humano", "atendente", "pessoa"],
+    resposta: "O jeito mais rápido de falar com o Bruno é pelo WhatsApp. Basta terminar as perguntas deste chat e eu abro a conversa com a mensagem pronta." }
+];
+
+
+// "Limpa" o texto: minúsculas e sem acentos, para comparar de forma justa.
+const limpar = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9.\-\s]/g, " ").replace(/\s+/g, " ").trim();
+
+// Dá uma nota para cada assunto e devolve o melhor (ou null).
+function entender(frase) {
+  const f = " " + limpar(frase) + " ";
+  let melhor = null, pontos = 0;
+  for (const tema of BASE) {
+    let nota = 0;
+    for (const c of tema.chaves) {
+      const k = limpar(c);
+      // palavras curtas (oi, app...) só valem se aparecerem inteiras
+      const achou = k.length <= 4 ? f.includes(" " + k + " ") : f.includes(k);
+      if (achou) nota += k.length >= 8 ? 3 : 2;
+    }
+    if (nota > pontos) { pontos = nota; melhor = tema; }
+  }
+  return pontos >= 2 ? melhor : null;
+}
+
+/* =====================================================================
+   CHAT DE AGENDAMENTO
+   O bot faz uma pergunta de cada vez (lista PASSOS). A pessoa responde,
+   o bot valida, guarda em "dados" e passa para o próximo passo.
+   Se a pessoa fizer uma pergunta no meio, o bot responde usando a BASE
+   (acima) e depois repete o passo em que estava.
+   No fim, monta a mensagem com montarMensagem() e abre o WhatsApp.
+   ===================================================================== */
+{
+  const msgs = $("bkMsgs"), quick = $("bkQuick"), campo = $("bkIn"), enviar = $("bkSend");
+  const dados = {};
+  let passo = 0, ocupado = false, iniciou = false, terminou = false;
+  const fila = []; // respostas enviadas enquanto o bot ainda digitava
+
+  const HORARIOS = ["09:00", "11:00", "14:00", "16:00", "19:00"];
+  const ASSUNTOS = ["Landing page", "Site institucional", "Loja online", "Sistema sob medida", "Chatbot de atendimento", "Ainda não sei, quero conversar"];
+  const SEMANA = { domingo: 0, segunda: 1, terca: 2, quarta: 3, quinta: 4, sexta: 5, sabado: 6 };
+  const DIAS_PT = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+  const pad = n => String(n).padStart(2, "0");
+  const amanha = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1); return d; };
+  const rolar = () => { msgs.scrollTop = msgs.scrollHeight; };
+
+  // ---- Interpretadores: transformam o que a pessoa digitou em um valor válido ----
+  function lerDia(texto) {
+    const t = limpar(texto), hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    let d = null;
+    if (t.includes("depois de amanha")) { d = new Date(hoje); d.setDate(d.getDate() + 2); }
+    else if (t.includes("amanha")) { d = new Date(hoje); d.setDate(d.getDate() + 1); }
+    else {
+      const dia = Object.keys(SEMANA).find(k => t.includes(k));
+      if (dia) { d = new Date(hoje); do { d.setDate(d.getDate() + 1); } while (d.getDay() !== SEMANA[dia]); }
+      else {
+        const m = t.match(/(\d{1,2})[\s.\-]+(\d{1,2})(?:[\s.\-]+(\d{2,4}))?/); // "limpar" troca a barra por espaço
+        if (m) {
+          let ano = m[3] ? +m[3] : hoje.getFullYear(); if (ano < 100) ano += 2000;
+          d = new Date(ano, +m[2] - 1, +m[1]);
+          if (!m[3] && d < hoje) d.setFullYear(ano + 1);
+          if (d.getMonth() !== +m[2] - 1) d = null; // data inexistente (ex.: 31/02)
+        }
+      }
+    }
+    return d && d >= amanha() ? d : null;
+  }
+  const textoDia = d => { const w = DIAS_PT[d.getDay()]; return w.charAt(0).toUpperCase() + w.slice(1) + ", " + pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear(); };
+  function lerHorario(texto) {
+    const m = limpar(texto).match(/\b(\d{1,2})\s*(?::|h|horas?)?\s*(\d{2})?\b/);
+    if (!m) return null;
+    const h = +m[1], min = m[2] ? +m[2] : 0;
+    return h <= 23 && min <= 59 ? pad(h) + ":" + pad(min) : null;
+  }
+  function lerAssunto(texto) {
+    const t = limpar(texto);
+    const exato = ASSUNTOS.find(a => limpar(a) === t);
+    if (exato) return exato;
+    if (/landing/.test(t)) return ASSUNTOS[0];
+    if (/institucional|site/.test(t) && !/loja/.test(t)) return ASSUNTOS[1];
+    if (/loja|e-?commerce|vender/.test(t)) return ASSUNTOS[2];
+    if (/sistema|app|aplicativo/.test(t)) return ASSUNTOS[3];
+    if (/chatbot|bot|atendimento/.test(t)) return ASSUNTOS[4];
+    if (/nao sei|conversar|duvida|ajuda/.test(t)) return ASSUNTOS[5];
+    return null;
+  }
+  const primeiroNome = n => n.split(" ")[0];
+  const formatarNome = n => n.replace(/\s+/g, " ").trim().split(" ").map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(" ");
+
+  // ---- Os passos da conversa, em ordem ----
+  const PASSOS = [
+    { chave: "nome",
+      pergunta: () => "Para começar, como posso te chamar?",
+      ler: t => { const n = formatarNome(t.replace(/^(me chamo|meu nome e|meu nome é|sou o|sou a|sou)\s+/i, "")); return n.length >= 2 && n.length <= 60 && !/\d/.test(n) ? n : null; },
+      erro: "Não consegui entender o nome. Pode escrever só como prefere ser chamado?" },
+    { chave: "assunto", opcoes: ASSUNTOS,
+      pergunta: () => "Prazer, " + primeiroNome(dados.nome) + "! O que você precisa?",
+      ler: lerAssunto,
+      erro: "Escolha uma das opções ou me diga com suas palavras (site, loja, sistema, chatbot...)." },
+    { chave: "dia", data: true,
+      pergunta: () => "Qual dia fica melhor para conversarmos? Pode escolher no calendário ou digitar, como \"amanhã\", \"sexta\" ou \"15/12\".",
+      ler: t => { const d = lerDia(t); return d ? textoDia(d) : null; },
+      erro: "Não consegui entender a data. Tente algo como \"amanhã\", \"segunda\" ou \"15/12\" (a partir de amanhã)." },
+    { chave: "horario", opcoes: HORARIOS,
+      pergunta: () => "E qual horário?",
+      ler: lerHorario,
+      erro: "Não entendi o horário. Escolha um dos botões ou digite algo como \"15h\" ou \"10:30\"." },
+    { chave: "detalhes", opcoes: ["Não, pode enviar"],
+      pergunta: () => "Quer me contar mais alguma coisa sobre o que tem em mente? Se não, é só tocar no botão.",
+      ler: t => /^(nao|não|nada|n|so isso|só isso|pode enviar|sem detalhes)\b/i.test(limpar(t).replace("nao, ", "nao ")) || limpar(t) === "nao pode enviar" ? "" : t.trim(),
+      erro: "" }
+  ];
+
+  // ---- Mensagens ----
+  function bolha(tipo) {
+    const d = document.createElement("div");
+    d.className = "bk-m " + tipo;
+    msgs.appendChild(d);
+    return d;
+  }
+  function botFala(texto, depois, extra) {
+    ocupado = true; quick.innerHTML = "";
+    const b = bolha("bot bk-typing");
+    b.innerHTML = "<i></i><i></i><i></i>";
+    rolar();
+    setTimeout(() => {
+      b.className = "bk-m bot";
+      b.textContent = texto;
+      if (extra) extra(b);
+      ocupado = false;
+      rolar();
+      if (depois) depois();
+      if (!ocupado) drenar(); // se a pessoa respondeu enquanto o bot digitava, processa agora
+    }, Math.min(450 + texto.length * 14, 1500));
+  }
+
+  // Mostra os botões (ou o calendário) do passo atual
+  function mostrarOpcoes() {
+    quick.innerHTML = "";
+    const ps = PASSOS[passo]; if (!ps) return;
+    (ps.opcoes || []).forEach(o => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "bk-chip"; b.textContent = o;
+      b.addEventListener("click", () => responder(o));
+      quick.appendChild(b);
+    });
+    if (ps.data) {
+      const i = document.createElement("input");
+      i.type = "date"; i.setAttribute("aria-label", "Escolher dia");
+      i.min = amanha().toISOString().slice(0, 10);
+      i.addEventListener("change", () => { if (i.value) { const [y, m, d] = i.value.split("-"); responder(d + "/" + m + "/" + y); } });
+      quick.appendChild(i);
+    }
+    rolar();
+  }
+  const perguntarPasso = prefixo => botFala((prefixo || "") + PASSOS[passo].pergunta(), mostrarOpcoes);
+
+  // ---- Fluxo ----
+  function finalizar() {
+    terminou = true; campo.disabled = enviar.disabled = true; quick.innerHTML = "";
+    fila.length = 0;
+    const msg = montarMensagem({ nome: dados.nome, assunto: dados.assunto, dia: dados.dia, horario: dados.horario, detalhes: dados.detalhes });
+    const resumo = "Tudo certo, " + primeiroNome(dados.nome) + "! Resumo:\n• Assunto: " + dados.assunto + "\n• Dia: " + dados.dia + "\n• Horário: " + dados.horario + (dados.detalhes ? "\n• Detalhes: " + dados.detalhes : "") + "\n\nAbrindo o WhatsApp com tudo pronto...";
+    const url = wa(msg);
+    // Tenta abrir na própria aba; se o navegador/pré-visualização bloquear, abre em nova aba.
+    const abrir = () => {
+      try { (window.top || window).location.href = url; }
+      catch (e) { window.open(url, "_blank", "noopener"); }
+    };
+    botFala(resumo, () => setTimeout(abrir, 2200), b => {
+      const a = document.createElement("a");
+      a.className = "bk-link"; a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Abrir o WhatsApp agora";
+      const c = document.createElement("button");
+      c.type = "button"; c.className = "bk-link"; c.style.cssText = "border:0;cursor:pointer;margin-left:8px;font-family:inherit";
+      c.textContent = "Copiar mensagem";
+      c.addEventListener("click", () => {
+        const ok = () => { c.textContent = "Copiada!"; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(ok, () => {});
+      });
+      b.appendChild(document.createElement("br")); b.appendChild(a); b.appendChild(c);
+    });
+  }
+
+  function drenar() { if (fila.length && !ocupado && !terminou) processar(fila.shift(), false); }
+
+  function responder(texto) {
+    texto = texto.trim();
+    if (!texto || terminou) return;
+    campo.value = ""; quick.innerHTML = "";
+    if (iniciou === false) iniciou = true; // a pessoa escreveu antes do bot começar
+    bolha("me").textContent = texto;
+    rolar();
+    if (ocupado) { fila.push(texto); return; } // o bot ainda está digitando: guarda e responde depois
+    processar(texto, true);
+  }
+
+  function processar(texto, jaMostrou) {
+    if (!jaMostrou) rolar();
+    const ps = PASSOS[passo];
+
+    // 1) É uma pergunta? Responde e repete o passo.
+    const tema = entender(texto);
+    const palavras = texto.split(/\s+/).length;
+    const parecePergunta = texto.includes("?") || (tema && palavras >= (ps.chave === "nome" ? 4 : 3) && ps.chave !== "detalhes");
+    const respostaDireta = ps.chave === "assunto" || ps.chave === "dia" || ps.chave === "horario" ? ps.ler(texto) : null;
+    if (parecePergunta && !respostaDireta) {
+      const resp = tema ? tema.resposta : "Boa pergunta! Isso é melhor conversar direto com o Bruno. Anote aí e me conte na conversa pelo WhatsApp.";
+      botFala(resp, () => perguntarPasso("Voltando: "));
+      return;
+    }
+
+    // 2) É a resposta do passo atual.
+    const valor = ps.ler(texto);
+    if (valor === null) { botFala(ps.erro, mostrarOpcoes); return; }
+    dados[ps.chave] = valor;
+    passo++;
+    if (passo >= PASSOS.length) finalizar(); else perguntarPasso();
+  }
+
+  // Não usamos <form>: em algumas pré-visualizações (iframes isolados) o envio de formulário é bloqueado
+// e o botão "Enviar" parecia não fazer nada. Com clique + tecla Enter funciona em qualquer lugar.
+enviar.addEventListener("click", () => responder(campo.value));
+campo.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); responder(campo.value); } });
+
+  // O bot começa sozinho quando a seção aparece na tela
+  function iniciar() {
+    if (iniciou) return; iniciou = true;
+    botFala("Olá! Sou o assistente do Bruno e vou organizar a sua conversa com ele. Leva menos de um minuto.", () => perguntarPasso());
+  }
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); iniciar(); } }, { threshold: .35 });
+    io.observe($("bookChat"));
+    // Enquanto a seção de agendamento está na tela, o botão flutuante "Chamar no WhatsApp" some:
+    // ele ficava por cima do botão "Enviar" do chat e roubava o toque.
+    const fabObs = new IntersectionObserver(es => { $("fab").classList.toggle("fab-off", es[0].isIntersecting); }, { threshold: 0 });
+    fabObs.observe($("agendar"));
+  } else iniciar();
 }
 </script>
 </body>
