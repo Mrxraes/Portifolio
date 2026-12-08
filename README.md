@@ -9,7 +9,7 @@ Portfólio pessoal de desenvolvedor full stack: projetos, tecnologias e contato.
 - **Sobre mim** e **Habilidades:** texto de apresentação e tecnologias por área.
 - **Vamos conversar:** links de contato (WhatsApp, LinkedIn, GitHub) e um assistente que conta quem eu sou, o que sei fazer e quais são os projetos, e ajuda a deixar um recado (nome, assunto e mensagem) que abre no WhatsApp com a mensagem pronta.
 - **Rodapé** com contatos e navegação.
-- Layout pensado primeiro para celular, tema escuro (preto com vermelho) e elementos que surgem conforme a rolagem.
+- Layout pensado primeiro para celular, tema escuro azul (preto-azulado com brilho azul, cartões de vidro e pílulas) e elementos que surgem conforme a rolagem.
 
 ## Como usar
 
@@ -63,7 +63,7 @@ O botão flutuante "Vamos conversar" leva até a seção de conversa, onde estã
 ## Tecnologias
 
 - HTML5, CSS3 e JavaScript (sem bibliotecas)
-- Fontes **Sora** e **Source Sans 3**, carregadas do Google Fonts
+- Fontes **Inter** e **Inter Tight**, carregadas do Google Fonts
 - Link de contato via `wa.me`
 
 ## Estrutura
