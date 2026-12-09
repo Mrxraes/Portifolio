@@ -373,6 +373,50 @@ footer .ico{width:16px;height:16px}
 .mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .mini-card{padding:24px}
 .study-head{margin-top:96px}
+/* Projetos em notebook: brilha no hover e mostra os botões */
+.thumb.lap{position:relative;height:auto;aspect-ratio:787/553;padding:18px 20px 4px;display:grid;place-items:center;overflow:hidden;box-shadow:none;
+  background:radial-gradient(60% 55% at 50% 55%,rgba(47,123,255,.16),transparent 72%)}
+.thumb.lap img{width:100%;height:auto;transition:transform .4s cubic-bezier(.2,.7,.2,1),filter .4s;filter:drop-shadow(0 18px 22px rgba(0,0,0,.65))}
+.thumb.lap::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(55% 50% at 50% 42%,rgba(111,168,255,.38),transparent 70%)}
+.proj__lap:hover img,.proj__lap:focus-within img,.proj__lap.ativo img{transform:translateY(-6px) scale(1.025);filter:drop-shadow(0 18px 22px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(47,123,255,.8)) brightness(1.08)}
+.proj__lap:hover::after,.proj__lap:focus-within::after,.proj__lap.ativo::after{opacity:1}
+.lap-acoes{position:absolute;z-index:2;left:0;right:0;bottom:16px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 14px;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;pointer-events:none}
+.proj__lap:hover .lap-acoes,.proj__lap:focus-within .lap-acoes,.proj__lap.ativo .lap-acoes{opacity:1;transform:none;pointer-events:auto}
+.lap-acoes .btn{min-height:40px;padding:6px 14px;font-size:.88rem;gap:8px;color:#fff;background:rgba(8,12,24,.82);border:1px solid rgba(111,168,255,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 20px -4px rgba(47,123,255,.75)}
+.lap-acoes .btn:hover{background:#2F7BFF;border-color:#2F7BFF}
+.lap-acoes .ico,.card-actions .ico{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.thumb.lap img,.lap-acoes{transition:none}}
+/* Projetos: um por linha, lados alternados, entrando pela lateral */
+.cards{display:grid;grid-template-columns:1fr;gap:120px;margin-top:48px}
+.proj{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end}
+.proj__lap{grid-row:1;grid-column:1 / span 8;cursor:pointer;outline:none;border-radius:18px;overflow:visible!important;background:none!important}
+.proj__lap:focus-visible{box-shadow:0 0 0 3px rgba(111,168,255,.6)}
+.proj--inverso .proj__lap{grid-column:5 / span 8}
+.proj__balao{grid-row:1;grid-column:8 / span 5;margin-bottom:9%;position:relative;z-index:3;display:grid;gap:8px;padding:18px 20px 16px;border-radius:16px;
+  background:rgba(8,12,24,.78);border:1px solid var(--glass-line,rgba(255,255,255,.12));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 24px 50px -20px #000,0 0 46px -20px rgba(47,123,255,.7)}
+.proj--inverso .proj__balao{grid-column:1 / span 5}
+.proj__balao .cc-h{margin:0;font:500 .72rem ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.proj__balao h3{font-size:clamp(1.25rem,2vw,1.5rem)}
+.proj__balao p{color:var(--muted);font-size:.98rem;line-height:1.6}
+.proj__stack{font:500 .76rem/1.6 ui-monospace,Menlo,Consolas,monospace;color:#D4D4D4;border-top:1px solid var(--line);padding-top:10px}
+.proj__stack .k{color:#8AB8FF}.proj__stack .s{color:#B9D3FF}
+.js .proj.rv.in{animation:entraEsq 1.1s cubic-bezier(.2,.7,.2,1) backwards}
+.js .proj--inverso.rv.in{animation-name:entraDir}
+@keyframes entraEsq{from{opacity:0;transform:translateX(-160px)}to{opacity:1;transform:none}}
+@keyframes entraDir{from{opacity:0;transform:translateX(160px)}to{opacity:1;transform:none}}
+@media(max-width:860px){
+  .cards{gap:72px}
+  .proj__lap,.proj--inverso .proj__lap{grid-column:1 / -1}
+  .proj__balao,.proj--inverso .proj__balao{grid-row:2;grid-column:1 / -1;margin:18px 0 0}
+  .proj__lap{position:relative;z-index:4;padding:8px 6px 0}
+  .lap-acoes{top:24%;bottom:auto;gap:6px;padding:0 8px}
+  .lap-acoes .btn{min-height:38px;padding:5px 12px;font-size:.8rem}
+  @keyframes entraEsq{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+  @keyframes entraDir{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.js .proj.rv.in{animation:none}}
 @keyframes riseBig{from{opacity:0;transform:translateY(70px) scale(.96)}to{opacity:1;transform:none}}
 .js .card.rv.in,.js .mini-card.rv.in{animation:riseBig 1s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0ms)}
 @media(max-width:760px){.cards{grid-template-columns:1fr;gap:48px}.mini{grid-template-columns:1fr;gap:18px}.cards .card-body{padding:24px}}
@@ -541,7 +585,7 @@ footer h3{background:none;color:#fff}
 <section id="sobre">
   <div class="wrap">
     <div class="about">
-      <div class="about-photo"><img src="foto-bruno.webp" alt="Foto de Bruno de Moraes Mendes" width="576" height="1024" loading="lazy"></div>
+      <div class="about-photo"><img src="foto-sobre.jpg" alt="Foto de Bruno de Moraes Mendes de óculos e jaqueta azul-marinho" width="720" height="1280" loading="lazy"></div>
       <div class="about-text">
         <h2>Sobre mim</h2>
         <p class="about-hi">Prazer, <span class="grad">Bruno de Moraes!</span></p>
@@ -634,7 +678,10 @@ const $ = id => document.getElementById(id);
 const ICONES = {
   gh: "M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z",
   in: "M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z",
-  wa: "M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zM8.6 7.2c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4l-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.4.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.5-.4-.5-.6-.5h-.6z"
+  wa: "M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zM8.6 7.2c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4l-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.4.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.5-.4-.5-.6-.5h-.6z",
+  site: "M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",
+  web: "M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4z",
+  apk: "M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3zM4 18h16v2H4v-2z"
 };
 const icone = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONES[k]}"/></svg>`;
 document.querySelectorAll("[data-ico]").forEach(el => { el.outerHTML = icone(el.dataset.ico); });
@@ -665,25 +712,27 @@ $("fWa").href = $("cWa").href = wa(MENSAGEM.rapida);
    Para adicionar um projeto, copie um bloco { ... }, cole logo abaixo
    e troque os textos. Não esqueça a vírgula entre os blocos.
    tipo:    "sistema", "loja" ou "landing" (define em qual filtro aparece)
-   arte:    nome da imagem em ARTES (logo abaixo)
    codigo:  endereço do repositório no GitHub (mostra o botão "Código")
-   link:    endereço do projeto no ar. Deixe "" se ainda não tiver:
-            o card mostra "Site em breve" no lugar do botão. */
+   link:    endereço do projeto no ar (botão "Ir ao site"). Deixe "" se ainda não tiver:
+            o card mostra "Site em breve" no lugar do botão.
+   app:     versão para navegador (botão "Usar no navegador"), opcional
+   apk:     onde instalar o app Android (botão "Instalar o app"), opcional
+   img:     imagem do projeto (pasta projetos/) */
 const PROJETOS = [
-  { tipo: "sistema", rotulo: "Aplicativo", nome: "Saldin – Finanças pessoais", arte: "saldin",
+  { tipo: "sistema", rotulo: "Aplicativo", nome: "Saldin – Finanças pessoais",
     texto: "App de gestão financeira pessoal: entradas e saídas, saldo do mês, contas a pagar, investimentos, relatórios com gráficos e um consultor de educação financeira no chat.",
     tech: "Java 21, Spring Boot, PostgreSQL, Redis, React Native (Expo), TypeScript",
-    codigo: "https://github.com/Mrxraes/App-em-desenvolvimento",
-    link: "" }, // ← cole aqui o endereço do site do Saldin quando ele estiver no ar
-  { tipo: "loja", rotulo: "Loja online", nome: "KAVEN – Streetwear", arte: "kaven",
+    codigo: "https://github.com/Mrxraes/App-em-desenvolvimento", img: "projetos/saldin.png",
+    link: "https://saldin-site.vercel.app", app: "https://saldin-personal.vercel.app", apk: "https://saldin-site.vercel.app/#baixar" },
+  { tipo: "loja", rotulo: "Loja online", nome: "KAVEN – Streetwear",
     texto: "Loja de moda streetwear com vitrine por categorias, carrinho, chat de ajuda e frete calculado pela distância até o cliente.",
-    tech: "HTML, CSS, JavaScript, API de frete", codigo: "https://github.com/Mrxraes/e-commerce-de-moda", link: "https://keven-commerce.vercel.app/#jaquetas" },
-  { tipo: "loja", rotulo: "Loja online", nome: "Yooo – Milkshakes", arte: "yooo",
+    tech: "HTML, CSS, JavaScript, API de frete", codigo: "https://github.com/Mrxraes/e-commerce-de-moda", link: "https://keven-commerce.vercel.app/#jaquetas", img: "projetos/kaven.png" },
+  { tipo: "loja", rotulo: "Loja online", nome: "Yooo – Milkshakes",
     texto: "Vitrine de sabores com escolha de tamanho, carrinho e pedido finalizado direto no WhatsApp.",
-    tech: "HTML, CSS, JavaScript, WhatsApp", codigo: "https://github.com/Mrxraes/Landing-page-para-uma-sorveteria", link: "https://yooo-orpin.vercel.app/" },
-  { tipo: "landing", rotulo: "Landing page", nome: "Marco Contabilidade", arte: "contab",
+    tech: "HTML, CSS, JavaScript, WhatsApp", codigo: "https://github.com/Mrxraes/Landing-page-para-uma-sorveteria", link: "https://yooo-orpin.vercel.app/", img: "projetos/yooo.png" },
+  { tipo: "landing", rotulo: "Landing page", nome: "Marco Contabilidade",
     texto: "Apresentação dos serviços, chat de perguntas que monta o resumo e abre o WhatsApp, e animações leves ao rolar a página.",
-    tech: "HTML, CSS, JavaScript, WhatsApp", codigo: "https://github.com/Mrxraes/landing-page-para-escritorio-de-contabilidade", link: "https://marco-contabilidade.vercel.app/" }
+    tech: "HTML, CSS, JavaScript, WhatsApp", codigo: "https://github.com/Mrxraes/landing-page-para-escritorio-de-contabilidade", link: "https://marco-contabilidade.vercel.app/", img: "projetos/contabilidade.png" }
 ];
 
 /* ============ PROJETOS DE ESTUDO ============
@@ -710,138 +759,30 @@ const ESTUDOS = [
     texto: "Soma, subtração, multiplicação e média de dois números digitados na página." }
 ];
 
-// Imagens ilustradas dos projetos
-const ARTES = {
-  saldin: `<svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="sdb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02061A"/><stop offset="1" stop-color="#071A44"/></linearGradient>
-<radialGradient id="sdg" cx=".5" cy="1.05" r=".8"><stop offset="0" stop-color="#6FA8FF" stop-opacity=".9"/><stop offset=".35" stop-color="#1F5FE0" stop-opacity=".35"/><stop offset="1" stop-color="#1F5FE0" stop-opacity="0"/></radialGradient>
-<linearGradient id="sdc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#1456E0"/></linearGradient>
-<linearGradient id="sdt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6" stop-opacity=".35"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></linearGradient>
-<path id="sdS" d="M30 13H100L84 28H30A6.5 6.5 0 0 0 30 41H72A23 23 0 0 1 72 87H1L17 72H72A7.5 7.5 0 0 0 72 57H30A22 22 0 0 1 30 13ZM38 0H47V13H38ZM53 0H62V13H53ZM38 87H47V100H38ZM53 87H62V100H53Z"/></defs>
-<rect width="320" height="190" fill="url(#sdb)"/><rect width="320" height="190" fill="url(#sdg)"/>
-<g font-family="Sora,Segoe UI,sans-serif">
-<text x="160" y="150" text-anchor="middle" font-size="72" font-weight="800" fill="#2F6BFF" opacity=".16" letter-spacing="-2">SALDIN</text>
-<circle cx="164" cy="94" r="76" fill="none" stroke="#9DBBFF" stroke-opacity=".22" stroke-dasharray="3 4"/>
-<circle cx="164" cy="94" r="108" fill="none" stroke="#9DBBFF" stroke-opacity=".1" stroke-dasharray="3 4"/>
-<use href="#sdS" transform="translate(16 14) scale(.15)" fill="url(#sdc)"/>
-<text x="36" y="26" font-size="11" font-weight="800" fill="#fff">Saldin</text>
-<g transform="rotate(-9 164 96)">
-<rect x="126" y="18" width="76" height="152" rx="13" fill="#0B1020" stroke="#33415E" stroke-width="1.4"/>
-<rect x="130" y="22" width="68" height="144" rx="10" fill="#050914"/>
-<rect x="153" y="26" width="22" height="5" rx="2.5" fill="#000"/>
-<use href="#sdS" transform="translate(136 37) scale(.08)" fill="url(#sdc)"/>
-<text x="146" y="44" font-size="5.6" font-weight="700" fill="#fff">Saldin</text>
-<text x="136" y="60" font-size="4.4" fill="#8EA3C8">Saldo do mês</text>
-<text x="136" y="72" font-size="9.5" font-weight="800" fill="#fff">R$ 3.240,50</text>
-<text x="136" y="80" font-size="4.2" fill="#4ADE80">+12% neste mês</text>
-<path d="M136 107L146 100L156 103L166 93L176 96L186 87L192 89V112H136Z" fill="url(#sdt)"/>
-<path d="M136 107L146 100L156 103L166 93L176 96L186 87L192 89" fill="none" stroke="#5B9BFF" stroke-width="1.4" stroke-linejoin="round"/>
-<g font-size="4.4"><circle cx="139" cy="123" r="3" fill="#1D4ED8"/><text x="145" y="124.6" fill="#C9D6EE">Mercado</text><text x="192" y="124.6" text-anchor="end" fill="#F87171">-R$ 182</text>
-<circle cx="139" cy="135" r="3" fill="#1D4ED8"/><text x="145" y="136.6" fill="#C9D6EE">Salário</text><text x="192" y="136.6" text-anchor="end" fill="#4ADE80">+R$ 4.500</text>
-<circle cx="139" cy="147" r="3" fill="#1D4ED8"/><text x="145" y="148.6" fill="#C9D6EE">Internet</text><text x="192" y="148.6" text-anchor="end" fill="#F87171">-R$ 99</text></g>
-<rect x="140" y="156" width="48" height="6" rx="3" fill="#0F172A"/>
-</g>
-<rect x="14" y="56" width="94" height="66" rx="12" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".16"/>
-<circle cx="31" cy="73" r="8" fill="#fff"/><path d="M27.5 73.2l2.4 2.4 4.6-4.8" stroke="#1456E0" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="22" y="96" font-size="7.6" font-weight="700" fill="#fff">Contas a pagar</text>
-<text x="22" y="108" font-size="5.2" fill="#9FB0CF">3 vencem esta semana</text>
-<rect x="226" y="34" width="82" height="96" rx="12" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".16"/>
-<text x="267" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Meta do mês</text>
-<text x="267" y="62" text-anchor="middle" font-size="5" fill="#9FB0CF">Reserva de emergência</text>
-<circle cx="267" cy="98" r="18" fill="#050914" fill-opacity=".6" stroke="#1E293B" stroke-width="5"/>
-<circle cx="267" cy="98" r="18" fill="none" stroke="#5B9BFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="76.9 113.1" transform="rotate(-90 267 98)"/>
-<text x="267" y="101.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#fff">68%</text>
-<rect x="14" y="140" width="114" height="26" rx="13" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".18"/>
-<circle cx="28" cy="153" r="5" fill="#fff"/>
-<text x="39" y="156.2" font-size="8.6" fill="#E6EDFF">Finanças pessoais</text>
-</g>
-</svg>`,
-  contab: `<svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="cb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060811"/><stop offset="1" stop-color="#0E1B3F"/></linearGradient>
-<linearGradient id="cg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3D57A"/><stop offset="1" stop-color="#C9A24E"/></linearGradient></defs>
-<rect width="320" height="190" fill="url(#cb)"/>
-<circle cx="262" cy="52" r="86" fill="#1D5FE4" opacity=".30"/><circle cx="10" cy="196" r="64" fill="#E9C45F" opacity=".13"/>
-<path d="M0 .5H320M0 47.5H320M0 95.5H320M0 143.5H320M.5 0V190M64.5 0V190M128.5 0V190M192.5 0V190M256.5 0V190" stroke="#fff" stroke-opacity=".035"/>
-<path d="M168 26l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z" fill="#F6E2A0"/>
-<g font-family="Sora,Segoe UI,sans-serif">
-<circle cx="27" cy="26" r="9" fill="none" stroke="#E9C45F" stroke-width="1.8"/><text x="27" y="29.4" text-anchor="middle" font-size="9" font-weight="800" fill="#E9C45F">M</text>
-<text x="42" y="29" font-size="9.5" font-weight="700" fill="#fff">Marco Contabilidade</text>
-<rect x="18" y="48" width="86" height="15" rx="7.5" fill="#E9C45F" fill-opacity=".12" stroke="#B8924A"/>
-<text x="61" y="58.3" text-anchor="middle" font-size="7.2" font-weight="600" fill="#E9C45F">Contabilidade online</text>
-<text x="18" y="88" font-size="11" font-weight="600" fill="#fff">Abrindo sua empresa com</text>
-<text x="18" y="117" font-size="28" font-weight="800" fill="url(#cg)">confiança</text>
-<rect x="18" y="136" width="122" height="26" rx="5" fill="#1D5FE4"/>
-<text x="79" y="152.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#fff">Quero abrir minha empresa</text>
-<g transform="rotate(-3 244 108)">
-<rect x="182" y="58" width="124" height="112" rx="10" fill="#0A0E1C" stroke="#E9C45F" stroke-opacity=".65"/>
-<text x="193" y="77" font-size="8.6" font-weight="700" fill="#E9C45F">Fechamento do mês</text>
-<g font-size="7.2"><circle cx="195" cy="92" r="2.4" fill="#E9C45F"/><text x="202" y="94.4" fill="#9AA3BC">Imposto (DAS)</text><text x="296" y="94.4" text-anchor="end" font-weight="600" fill="#fff">Pago</text>
-<circle cx="195" cy="108" r="2.4" fill="#E9C45F"/><text x="202" y="110.4" fill="#9AA3BC">Notas fiscais</text><text x="296" y="110.4" text-anchor="end" font-weight="600" fill="#fff">Conferidas</text>
-<circle cx="195" cy="124" r="2.4" fill="#E9C45F"/><text x="202" y="126.4" fill="#9AA3BC">Folha</text><text x="296" y="126.4" text-anchor="end" font-weight="600" fill="#fff">Enviada</text></g>
-<path d="M193 135H296" stroke="#B8924A" stroke-width="1.4"/>
-<text x="193" y="154" font-size="7.2" fill="#9AA3BC">Retirada</text><text x="296" y="156" text-anchor="end" font-size="11" font-weight="800" fill="#E9C45F">R$ 4.800</text></g>
-<circle cx="300" cy="56" r="14" fill="#1FAA57"/><path d="M294 50h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-7l-5 4v-4a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z" fill="#fff"/><path d="M297 55h6M297 58h4" stroke="#1FAA57" stroke-width="1.4" stroke-linecap="round"/>
-</g>
-</svg>`,
-  yooo: `<svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="yb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A1670"/><stop offset="1" stop-color="#6D32D6"/></linearGradient>
-<linearGradient id="yc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B36B"/><stop offset="1" stop-color="#C77B30"/></linearGradient></defs>
-<rect width="320" height="190" fill="url(#yb)"/>
-<circle cx="238" cy="110" r="78" fill="#FF8A3D" opacity=".22"/><circle cx="300" cy="20" r="34" fill="#FF8A3D" opacity=".16"/>
-<path d="M190 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FFD9B8"/><path d="M302 118l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z" fill="#FFD9B8"/>
-<g font-family="Sora,Segoe UI,sans-serif">
-<text x="18" y="30" font-size="12" font-weight="800" fill="#FFD9B8">Yooo</text>
-<text x="18" y="70" font-size="13" font-weight="700" fill="#fff">O milkshake que</text>
-<text x="18" y="88" font-size="13" font-weight="700" fill="#fff">faz você dizer</text>
-<text x="18" y="124" font-size="34" font-weight="800" fill="#FFB36B">Yooo!</text>
-<rect x="18" y="140" width="92" height="28" rx="14" fill="#FF7A2F"/>
-<text x="64" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2B0E5C">Ver sabores</text></g>
-<path d="M252 62L266 14" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M252 62L266 14" stroke="#FF7A2F" stroke-width="7" stroke-dasharray="7 7"/>
-<path d="M205 78H285L271 168Q270 176 262 176H228Q220 176 219 168Z" fill="url(#yc)"/>
-<path d="M214 90L222 164" stroke="#fff" stroke-width="5" opacity=".25" stroke-linecap="round"/>
-<ellipse cx="245" cy="76" rx="42" ry="10" fill="#FFF6EA"/><ellipse cx="245" cy="62" rx="32" ry="12" fill="#FFF6EA"/><ellipse cx="245" cy="49" rx="21" ry="11" fill="#FFF6EA"/><path d="M245 33q-9 8 0 14 9-6 0-14z" fill="#FFF6EA"/>
-<path d="M222 58q8 10 10 22M250 52q4 12-2 26M268 62q-2 8 2 16" stroke="#D9822B" stroke-width="4" stroke-linecap="round" fill="none"/>
-<circle cx="240" cy="30" r="7" fill="#E4264B"/><circle cx="238" cy="28" r="2" fill="#fff" opacity=".7"/>
-<circle cx="222" cy="130" r="5" fill="#FF8FA3" opacity=".6"/><circle cx="268" cy="130" r="5" fill="#FF8FA3" opacity=".6"/>
-<circle cx="232" cy="118" r="4" fill="#3A1670"/><circle cx="258" cy="118" r="4" fill="#3A1670"/><circle cx="233.2" cy="116.8" r="1.3" fill="#fff"/><circle cx="259.2" cy="116.8" r="1.3" fill="#fff"/>
-<ellipse cx="245" cy="138" rx="7" ry="9" fill="#3A1670"/><ellipse cx="245" cy="142" rx="4" ry="4" fill="#FF6F91"/>
-</svg>`,
-  kaven: `<svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="kvb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F5F1"/><stop offset="1" stop-color="#E9E6DF"/></linearGradient>
-<linearGradient id="kvj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B3B3F"/><stop offset="1" stop-color="#18181B"/></linearGradient></defs>
-<rect width="320" height="190" fill="url(#kvb)"/>
-<circle cx="242" cy="108" r="76" fill="#D9D5CB" opacity=".75"/><circle cx="300" cy="10" r="42" fill="#D9D5CB" opacity=".45"/>
-<path d="M-10 190L70 110M20 190L100 110M50 190L130 110" stroke="#111" stroke-opacity=".035" stroke-width="9"/>
-<g font-family="Sora,Segoe UI,sans-serif">
-<rect x="18" y="20" width="76" height="15" rx="7.5" fill="none" stroke="#111" stroke-width="1.2"/>
-<text x="56" y="30.4" text-anchor="middle" font-size="6.6" font-weight="700" fill="#111" letter-spacing="1.6">STREETWEAR</text>
-<text x="18" y="70" font-size="32" font-weight="800" fill="#111" textLength="124" lengthAdjust="spacingAndGlyphs">KAVEN</text>
-<text x="18" y="90" font-size="8.4" fill="#5E5B54">Básicos refinados para o dia a dia.</text>
-<g font-size="6.6" font-weight="600" fill="#2A2926">
-<rect x="18" y="104" width="40" height="14" rx="7" fill="none" stroke="#B3AEA3"/><text x="38" y="113.4" text-anchor="middle">Jaquetas</text>
-<rect x="63" y="104" width="44" height="14" rx="7" fill="none" stroke="#B3AEA3"/><text x="85" y="113.4" text-anchor="middle">Moletons</text>
-<rect x="112" y="104" width="32" height="14" rx="7" fill="none" stroke="#B3AEA3"/><text x="128" y="113.4" text-anchor="middle">Tênis</text></g>
-<rect x="18" y="136" width="94" height="28" rx="14" fill="#111"/>
-<text x="65" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Ver coleção</text>
-<rect x="18" y="170" width="112" height="13" rx="6.5" fill="#fff" stroke="#CFCAC0"/>
-<text x="74" y="179" text-anchor="middle" font-size="6.2" font-weight="600" fill="#3A3832">Pix com 5% de desconto</text></g>
-<path d="M235 56v-9" stroke="#6B675F" stroke-width="2" stroke-linecap="round"/><path d="M213 58q22-16 44 0" stroke="#6B675F" stroke-width="2" fill="none" stroke-linecap="round"/>
-<path d="M208 64L182 78 172 142 190 147 202 100z" fill="url(#kvj)"/><path d="M262 64L288 78 298 142 280 147 268 100z" fill="url(#kvj)"/>
-<path d="M208 62H262L270 150Q270 157 263 157H207Q200 157 200 150Z" fill="url(#kvj)"/>
-<path d="M174 118L194 124M296 118L276 124" stroke="#E4E0D6" stroke-width="3"/><path d="M175 126L193 131M295 126L277 131" stroke="#8A867E" stroke-width="3"/>
-<path d="M170 142L190 147 189 156 169 151zM300 142L280 147 281 156 301 151z" fill="#D8D4CB"/>
-<path d="M200 149H270V159H200z" fill="#D8D4CB"/><path d="M208 154H262" stroke="#8A867E" stroke-width="1.4"/>
-<path d="M210 58Q235 78 260 58L263 66Q235 88 207 66z" fill="#D8D4CB"/><path d="M214 63Q235 80 256 63" stroke="#8A867E" stroke-width="1.4" fill="none"/>
-<path d="M235 76V150" stroke="#9A968D" stroke-width="1.4" stroke-dasharray="2 2"/><rect x="232.5" y="76" width="5" height="9" rx="1.5" fill="#D8D4CB"/>
-<text x="216" y="104" font-family="Sora,Segoe UI,sans-serif" font-size="14" font-weight="800" fill="#E4E0D6" text-anchor="middle">K</text>
-<path d="M208 68L203 100M262 68L267 100" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-<g font-family="Sora,Segoe UI,sans-serif"><circle cx="294" cy="30" r="15" fill="#111"/><text x="294" y="28.6" text-anchor="middle" font-size="9.6" font-weight="800" fill="#fff">12x</text><text x="294" y="37" text-anchor="middle" font-size="5.2" font-weight="700" fill="#D8D4CB">PARCELE</text></g>
-</svg>`
+// Botões de cada projeto (sobre a imagem no hover e embaixo do texto)
+const botoes = (p, foco = 0) => {
+  const t = foco ? "" : ' tabindex="-1"';
+  return [
+    p.link && `<a class="btn btn-ghost" href="${p.link}" target="_blank" rel="noopener"${t}>${icone("site")}Ir ao site</a>`,
+    p.app && `<a class="btn btn-ghost" href="${p.app}" target="_blank" rel="noopener"${t}>${icone("web")}Usar no navegador</a>`,
+    p.apk && `<a class="btn btn-ghost" href="${p.apk}" target="_blank" rel="noopener"${t}>${icone("apk")}Instalar o app</a>`,
+    p.codigo && `<a class="btn btn-ghost" href="${p.codigo}" target="_blank" rel="noopener"${t} aria-label="Código de ${p.nome} no GitHub">${icone("gh")}GitHub</a>`
+  ].filter(Boolean).join("");
 };
-const thumb = p => {
-  const t = `<div class="thumb img" aria-hidden="true">${ARTES[p.arte]}</div>`;
-  return p.link ? `<a href="${p.link}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="display:block">${t}</a>` : t;
-};
+// Projeto: notebook (botões aparecem ao passar o mouse ou tocar) + balão com a explicação
+const projeto = (p, i) => `
+    <article class="proj${i % 2 ? " proj--inverso" : ""}">
+      <div class="proj__lap thumb lap" tabindex="0" aria-label="${p.nome}: mostrar opções">
+        <img src="${p.img}" alt="${p.nome} aberto em um notebook" width="787" height="553" loading="lazy">
+        <div class="lap-acoes">${botoes(p, 1)}</div>
+      </div>
+      <div class="proj__balao">
+        <div class="cc-h">&lt;/&gt; ${p.rotulo.toLowerCase()}</div>
+        <h3>${p.nome}</h3>
+        <p>${p.texto}</p>
+        <div class="proj__stack"><span class="k">stack:</span> <span class="s">"${p.tech}"</span></div>
+      </div>
+    </article>`;
 
 // Luz que segue o mouse nos cards de projetos
 {
@@ -862,7 +803,7 @@ const thumb = p => {
 }
 
 // Elementos surgem conforme a página rola
-const REVEAL_SEL = ".hero-grid > div:first-child > *, .portrait, .statgrid > div, .sec-head, .filters, .card, .about-photo, .about-text > *, .skc, .mini-card, .study-head, .book-grid > div:first-child > *, .form, .foot > div";
+const REVEAL_SEL = ".hero-grid > div:first-child > *, .portrait, .statgrid > div, .sec-head, .filters, .proj, .about-photo, .about-text > *, .skc, .mini-card, .study-head, .book-grid > div:first-child > *, .form, .foot > div";
 const io = "IntersectionObserver" in window
   ? new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
@@ -874,23 +815,23 @@ function revealScan() {
     el.dataset.rv = 1; el.classList.add("rv");
     const irmaos = [...el.parentElement.children].filter(x => x.matches(REVEAL_SEL));
     const pos = irmaos.indexOf(el);
-    el.style.setProperty("--d", (el.matches(".portrait") ? 250 : el.matches(".card, .mini-card") ? (pos % 2) * 160 : Math.min(pos, 5) * 90) + "ms");
+    el.style.setProperty("--d", (el.matches(".portrait") ? 250 : el.matches(".proj") ? 0 : el.matches(".mini-card") ? (pos % 2) * 160 : Math.min(pos, 5) * 90) + "ms");
     io ? io.observe(el) : el.classList.add("in");
   });
 }
 
 // Desenha os cards a partir da lista acima (filtro = "todos" ou um tipo)
 const desenhar = f => {
-  $("cards").innerHTML = PROJETOS.filter(p => f === "todos" || p.tipo === f).map(p => `
-    <article class="card">
-      ${thumb(p)}
-      <div class="card-body"><span class="tag">${p.rotulo}</span><h3>${p.nome}</h3>
-        <p>${p.texto}</p>
-        <div class="card-actions">${p.link ? `<a class="btn btn-ghost" href="${p.link}" target="_blank" rel="noopener">Ver projeto</a>` : `<span class="soon">Site em breve</span>`}${p.codigo ? `<a class="btn btn-ghost" href="${p.codigo}" target="_blank" rel="noopener" aria-label="Código de ${p.nome} no GitHub">${icone("gh")}Código</a>` : ""}</div>
-        <div class="stack">${p.tech}</div></div>
-    </article>`).join("");
+  $("cards").innerHTML = PROJETOS.filter(p => f === "todos" || p.tipo === f).map(projeto).join("");
   revealScan();
 };
+// Em tela de toque, tocar no notebook mostra/esconde os botões
+$("cards").addEventListener("click", e => {
+  const lap = e.target.closest(".proj__lap");
+  if (!lap || e.target.closest("a")) return;
+  document.querySelectorAll(".proj__lap.ativo").forEach(x => x !== lap && x.classList.remove("ativo"));
+  lap.classList.toggle("ativo");
+});
 desenhar("todos");
 
 // Cards dos projetos de estudo
@@ -938,11 +879,11 @@ const BASE = [
     resposta: "No back-end: Java com Spring Boot e JPA, além de C# e .NET, criando APIs REST.\nNo front-end e no mobile: TypeScript, JavaScript e React Native.\nBancos de dados: PostgreSQL, SQL Server e SQLite.\nTambém já fez projetos de estudo em Python.\nNo dia a dia ele também usa Git, GitHub, Scrum e Kanban.",
     sugestoes: ["Ver projetos", "Como falar com ele?"], links: [{ texto: "Ver habilidades", href: "#habilidades" }, LINK_GH] },
   { id: "projetos", chaves: ["projeto", "portfolio", "portifolio", "trabalhos", "exemplo", "ja fez", "cases", "milkshake", "yooo", "contabilidade", "marco", "kaven", "keven", "streetwear", "loja", "estudo", "forca", "frete", "imc", "calculadora", "relogio", "cadastro", "gerador", "python"],
-    resposta: "Os projetos do Bruno são:\n• Saldin: app de finanças pessoais (Java, Spring Boot, PostgreSQL e React Native). O site sai em breve.\n• KAVEN: loja online de streetwear.\n• Yooo: loja de milkshakes com pedido pelo WhatsApp.\n• Marco Contabilidade: landing page com chat de perguntas.\nKAVEN, Yooo e Marco já estão no ar.\nTambém tem projetos de estudo em C#, Java, Python e JavaScript, como cálculo de frete com APIs de mapas, organização financeira com SQLite e um jogo da forca.",
+    resposta: "Os projetos do Bruno são:\n• Saldin: app de finanças pessoais (Java, Spring Boot, PostgreSQL e React Native). Já tem site, app para Android e versão para navegador no ar.\n• KAVEN: loja online de streetwear.\n• Yooo: loja de milkshakes com pedido pelo WhatsApp.\n• Marco Contabilidade: landing page com chat de perguntas.\nTodos já estão no ar.\nTambém tem projetos de estudo em C#, Java, Python e JavaScript, como cálculo de frete com APIs de mapas, organização financeira com SQLite e um jogo da forca.",
     sugestoes: ["Me conta do Saldin", "Como falar com ele?"], links: [{ texto: "Ver projetos", href: "#projetos" }, LINK_GH] },
   { id: "saldin", chaves: ["saldin", "saldim", "financas", "financeiro", "financeira", "myfinances", "dinheiro", "gastos"],
-    resposta: "O Saldin é um app de gestão financeira pessoal criado pelo Bruno: você registra entradas e saídas, acompanha o saldo do mês, as contas a pagar e os investimentos, vê relatórios com gráficos e conversa com um consultor de educação financeira.\nO back-end é em Java 21 com Spring Boot, PostgreSQL e Redis, e o app é em React Native com TypeScript. O site dele sai em breve, e o código já está no GitHub.",
-    sugestoes: ["Ver projetos", "Quero deixar um recado"], links: [{ texto: "Ver projetos", href: "#projetos" }, { texto: "Código do Saldin", href: GITHUB + "/App-em-desenvolvimento" }] },
+    resposta: "O Saldin é um app de gestão financeira pessoal criado pelo Bruno: você registra entradas e saídas, acompanha o saldo do mês, as contas a pagar e os investimentos, vê relatórios com gráficos e conversa com um consultor de educação financeira.\nO back-end é em Java 21 com Spring Boot, PostgreSQL e Redis, e o app é em React Native com TypeScript. O site dele já está no ar, com o app para Android e a versão para navegador, e o código está no GitHub.",
+    sugestoes: ["Ver projetos", "Quero deixar um recado"], links: [{ texto: "Site do Saldin", href: "https://saldin-site.vercel.app" }, { texto: "Código do Saldin", href: GITHUB + "/App-em-desenvolvimento" }] },
   { id: "contato", chaves: ["contato", "whatsapp", "zap", "falar com", "como falo", "telefone", "numero", "chamar", "email", "e-mail", "linkedin", "github", "rede social", "redes"],
     resposta: "Você pode falar com o Bruno pelo WhatsApp ou pelo LinkedIn, e ver o código dele no GitHub. Se preferir, deixe um recado aqui que eu monto a mensagem para o WhatsApp.",
     sugestoes: ["Quero deixar um recado", "Ver projetos"], links: [LINK_WA, LINK_IN, LINK_GH] },
