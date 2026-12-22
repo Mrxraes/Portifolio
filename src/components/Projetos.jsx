@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Icon from "./Icon.jsx";
+import Reveal from "./Reveal.jsx";
 import { PROJETOS, ESTUDOS, GITHUB } from "../data.js";
 
 const FILTROS = [
@@ -17,7 +18,7 @@ function Projeto({ p, inverso }) {
 
   return (
     <article className={"proj" + (inverso ? " proj--inverso" : "")}>
-      <div className="proj__lap">
+      <Reveal className="proj__lap" y={36}>
         <button
           type="button"
           className={"lap-btn" + (aberto ? " is-open" : "")}
@@ -43,13 +44,13 @@ function Projeto({ p, inverso }) {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-      <div className="proj__balao">
+      </Reveal>
+      <Reveal className="proj__balao" x={inverso ? -18 : 18} y={10} delay={0.18}>
         <div className="cc-h">&lt;/&gt; {p.rotulo.toLowerCase()}</div>
         <h3>{p.nome}</h3>
         <p>{p.texto}</p>
         <div className="proj__stack"><span className="k">stack:</span> "{p.tech}"</div>
-      </div>
+      </Reveal>
     </article>
   );
 }
@@ -61,11 +62,11 @@ export default function Projetos() {
   return (
     <section id="projetos" className="projetos">
       <div className="wrap">
-        <div className="sec-head">
+        <Reveal className="sec-head">
           <span className="kicker">Projetos</span>
           <h2>O que eu já desenvolvi</h2>
           <p className="lead">Projetos que eu criei do zero. Clique no notebook para mostrar ou esconder os links; clique de novo para fechar.</p>
-        </div>
+        </Reveal>
         <div className="filters" role="group" aria-label="Filtrar projetos">
           {FILTROS.map(([id, nome]) => (
             <button key={id} className="chip" aria-pressed={filtro === id} onClick={() => setFiltro(id)}>{nome}</button>
@@ -74,10 +75,10 @@ export default function Projetos() {
         <div className="cards">
           {lista.map((p, i) => <Projeto key={p.nome} p={p} inverso={i % 2 === 1} />)}
         </div>
-        <div className="study-head">
+        <Reveal className="study-head">
           <h3>Projetos de estudo</h3>
           <p>Programas menores que fiz enquanto aprendia cada linguagem, de APIs de mapas a jogos no terminal. Toque em um para ver o código no GitHub.</p>
-        </div>
+        </Reveal>
         <div className="mini">
           {ESTUDOS.map(p => (
             <a key={p.repo} className="mini-card" href={`${GITHUB}/${p.repo}`} target="_blank" rel="noopener">

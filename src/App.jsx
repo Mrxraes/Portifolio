@@ -1,5 +1,6 @@
 import Icon from "./components/Icon.jsx";
 import Projetos from "./components/Projetos.jsx";
+import Reveal from "./components/Reveal.jsx";
 import Chat from "./components/Chat.jsx";
 import { GITHUB, LINKEDIN, MENSAGEM, wa } from "./data.js";
 
@@ -77,23 +78,23 @@ export default function App() {
 
         <section id="sobre">
           <div className="wrap about">
-            <div className="about-photo"><img src="foto-sobre.jpg" alt="Foto de Bruno de Moraes Mendes de óculos e jaqueta azul-marinho" width="720" height="1280" loading="lazy" /></div>
-            <div className="about-text">
+            <Reveal className="about-photo" x={-20} y={0}><img src="foto-sobre.jpg" alt="Foto de Bruno de Moraes Mendes de óculos e jaqueta azul-marinho" width="720" height="1280" loading="lazy" /></Reveal>
+            <Reveal className="about-text" x={20} y={0} delay={0.12}>
               <h2>Sobre mim</h2>
               <p className="about-hi">Prazer, <span className="grad">Bruno de Moraes!</span></p>
               <p>Estudo Análise e Desenvolvimento de Sistemas e gosto de construir o projeto inteiro: a API, o banco de dados, o aplicativo e o site.</p>
               <p>No back-end, trabalho com Java e o ecossistema Spring, como o Spring Boot, e também com C# e .NET. No front-end e no mobile, uso TypeScript, JavaScript, React e React Native. Para guardar os dados, trabalho com PostgreSQL, SQL Server e SQLite.</p>
               <p>Quer conversar sobre uma vaga, um projeto ou só trocar uma ideia? Me chame pelo <a href="#conversar">chat</a>, no <a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a> ou veja meu código no <a href={GITHUB} target="_blank" rel="noopener">GitHub</a>.</p>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         <section id="habilidades" className="skillsec">
           <div className="wrap">
-            <div className="sec-head c"><span className="kicker">Habilidades</span><h2>Tecnologias que eu domino</h2><p className="lead">Do banco de dados à tela do celular, cuido de cada camada do projeto.</p></div>
+            <Reveal className="sec-head c"><span className="kicker">Habilidades</span><h2>Tecnologias que eu domino</h2><p className="lead">Do banco de dados à tela do celular, cuido de cada camada do projeto.</p></Reveal>
             <div className="sk">
-              {SKILLS.map(([ic, t, pills]) => (
-                <div className="skc" key={t}><span className="ic">{ic}</span><h3>{t}</h3><div className="pills">{pills.map(p => <span className="pill" key={p}>{p}</span>)}</div></div>
+              {SKILLS.map(([ic, t, pills], i) => (
+                <Reveal className="skc" key={t} delay={i * 0.07}><span className="ic">{ic}</span><h3>{t}</h3><div className="pills">{pills.map(p => <span className="pill" key={p}>{p}</span>)}</div></Reveal>
               ))}
             </div>
           </div>
