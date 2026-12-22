@@ -216,3 +216,14 @@ main>section+section::before,footer::before{content:"";position:absolute;top:0;l
 .hero-photo,.about-photo{border:2px solid var(--brand)}
 .hero-photo{box-shadow:0 0 0 6px var(--tag-bg)}
 .eyebrow,.kicker{border:1px solid var(--brand)}
+
+/* Celular: mais respiro entre a logo e os botões do cabeçalho */
+.nav{gap:16px}
+.logo{white-space:nowrap}
+@media(max-width:520px){
+  .nav{gap:20px}
+  .logo{font-size:1.05rem;gap:8px}
+  .nav-right{gap:10px}
+  .nav-right .btn-sm{padding:8px 14px;font-size:.92rem;white-space:nowrap}
+}
+@media(max-width:380px){.nav-right .btn-sm{display:none}.nav{justify-content:space-between}}
