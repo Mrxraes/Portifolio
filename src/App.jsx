@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Icon from "./components/Icon.jsx";
 import Projetos from "./components/Projetos.jsx";
 import Reveal from "./components/Reveal.jsx";
@@ -19,6 +20,9 @@ const SKILLS = [
 ];
 
 export default function App() {
+  const [tema, setTema] = useState(() => localStorage.getItem("tema") || "dark");
+  useEffect(() => { document.documentElement.dataset.theme = tema; localStorage.setItem("tema", tema); }, [tema]);
+  const claro = tema === "light";
   const zap = wa(MENSAGEM.rapida);
   return (
     <>
@@ -34,7 +38,12 @@ export default function App() {
               <li><a href="#contato">Contato</a></li>
             </ul>
           </nav>
-          <a className="btn btn-primary btn-sm" href="#conversar">Fale comigo</a>
+          <div className="nav-right">
+            <button type="button" className="theme-btn" onClick={() => setTema(claro ? "dark" : "light")} aria-pressed={claro} aria-label={claro ? "Usar tema escuro" : "Usar tema branco e preto"} title={claro ? "Tema escuro" : "Tema branco e preto"}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={claro ? "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" : "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM1 11h3v2H1v-2zm19 0h3v2h-3v-2zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM5.6 19.8l-1.4-1.4 2.1-2.1 1.4 1.4-2.1 2.1zM18.4 4.2l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1z"} /></svg>
+            </button>
+            <a className="btn btn-primary btn-sm" href="#conversar">Fale comigo</a>
+          </div>
         </div>
       </header>
 
